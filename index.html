@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerador de Senhas</title>
+    <!-- Inclui o Tailwind CSS para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inclui os estilos personalizados -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="bg-gray-900 text-gray-100 flex items-center justify-center min-h-screen p-4"
+  >
+    <!-- Container principal do aplicativo -->
+    <div class="bg-gray-800 p-8 md:p-10 rounded-2xl shadow-2xl w-full max-w-xl">
+      <h1 class="text-3xl font-bold text-center mb-6 text-gray-50">
+        Gerador de Senhas
+      </h1>
+
+      <!-- Campo de exibição da senha -->
+      <div class="relative mb-6">
+        <input
+          id="password-display"
+          type="text"
+          readonly
+          placeholder="Sua senha aparecerá aqui..."
+          class="w-full bg-gray-700 text-gray-300 py-3 px-4 rounded-xl border border-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all duration-300"
+        />
+        <button
+          id="copy-btn"
+          class="absolute right-2 top-1/2 -translate-y-1/2 bg-purple-600 text-white p-2 rounded-lg hover:bg-purple-700 transition-colors duration-300"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z"
+            />
+            <path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h8a2 2 0 00-2-2H5z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Opções de comprimento e critérios -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-4">
+          <label for="password-length" class="text-gray-300"
+            >Tamanho da Senha:</label
+          >
+          <span id="length-value" class="text-purple-400 font-bold">12</span>
+        </div>
+        <input
+          id="password-length"
+          type="range"
+          min="6"
+          max="24"
+          value="12"
+          class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer range-lg focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all duration-300"
+        />
+      </div>
+
+      <!-- Seção de opções de caracteres -->
+      <div class="space-y-4 mb-8">
+        <label class="flex items-center space-x-3 text-gray-300 cursor-pointer">
+          <input
+            type="checkbox"
+            id="uppercase"
+            checked
+            class="form-checkbox h-5 w-5 text-purple-600 bg-gray-700 border-gray-600 rounded focus:ring-purple-500"
+          />
+          <span>Letras Maiúsculas (A-Z)</span>
+        </label>
+        <label class="flex items-center space-x-3 text-gray-300 cursor-pointer">
+          <input
+            type="checkbox"
+            id="lowercase"
+            checked
+            class="form-checkbox h-5 w-5 text-purple-600 bg-gray-700 border-gray-600 rounded focus:ring-purple-500"
+          />
+          <span>Letras Minúsculas (a-z)</span>
+        </label>
+        <label class="flex items-center space-x-3 text-gray-300 cursor-pointer">
+          <input
+            type="checkbox"
+            id="numbers"
+            checked
+            class="form-checkbox h-5 w-5 text-purple-600 bg-gray-700 border-gray-600 rounded focus:ring-purple-500"
+          />
+          <span>Números (0-9)</span>
+        </label>
+        <label class="flex items-center space-x-3 text-gray-300 cursor-pointer">
+          <input
+            type="checkbox"
+            id="symbols"
+            checked
+            class="form-checkbox h-5 w-5 text-purple-600 bg-gray-700 border-gray-600 rounded focus:ring-purple-500"
+          />
+          <span>Símbolos (!@#$...)</span>
+        </label>
+      </div>
+
+      <!-- Botão para gerar a senha -->
+      <button
+        id="generate-btn"
+        class="w-full bg-purple-600 text-white font-bold py-3 rounded-lg hover:bg-purple-700 transition-colors duration-300 shadow-md"
+      >
+        Gerar Senha
+      </button>
+
+      <!-- Mensagem de feedback (ex: "Senha copiada!") -->
+      <div
+        id="message-box"
+        class="mt-4 p-3 text-center text-sm font-semibold text-green-400 bg-green-900 bg-opacity-50 rounded-lg hidden"
+      >
+        <!-- Texto da mensagem é inserido via JavaScript -->
+      </div>
+    </div>
+
+    <!-- Inclui o arquivo JavaScript para a lógica da aplicação -->
+    <script src="script.js"></script>
+  </body>
+</html>
